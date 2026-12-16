@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [The Guardian Article API](#the-guardian-article-api) | `/v2/theguardian/article` | 1 | Read one The Guardian story |
-| [The Guardian Search API](#the-guardian-search-api) | `/v2/theguardian/search` | 1 | List The Guardian stories from the front page, a section URL, or a keyword. |
+| [The Guardian Article API](#the-guardian-article-api) | `/v2/theguardian/article` | 100 | Read one The Guardian story |
+| [The Guardian Search API](#the-guardian-search-api) | `/v2/theguardian/search` | 100 | List The Guardian stories from the front page, a section URL, or a keyword. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one The Guardian story: headline, byline, timestamps, and paragraphs.
 
-`GET | POST https://api.piloterr.com/v2/theguardian/article` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/theguardian/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -151,7 +151,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List The Guardian stories from the front page, a section URL, or a keyword.
 
-`GET | POST https://api.piloterr.com/v2/theguardian/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/theguardian/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -305,7 +305,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/theguardian/article` **1**, `/v2/theguardian/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/theguardian/article` **100**, `/v2/theguardian/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the The Guardian API return?
 

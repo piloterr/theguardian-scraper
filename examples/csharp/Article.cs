@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia");
+    "query=" + Uri.EscapeDataString("https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/theguardian/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

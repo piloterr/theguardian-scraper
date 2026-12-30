@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="The Guardian Scraper API by Piloterr – scrape The Guardian data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=theguardian-scraper"><img src="images/banner.png" alt="The Guardian Scraper API by Piloterr – scrape The Guardian data as JSON" width="100%"></a>
 </p>
 
 # The Guardian Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=theguardian-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr The Guardian Scraper API** lets you extract public data from The Guardian as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **The Guardian Article API** — Read one The Guardian story: headline, byline, timestamps, and paragraphs.
-- **The Guardian Search API** — List The Guardian stories from the front page, a section URL, or a keyword.
+- **The Guardian Article API** — Get the headline, authors, dates, image and paragraphs of a Guardian story from its URL, for media monitoring, archives or text analysis.
+- **The Guardian Search API** — List Guardian story titles and links from the front page or a section URL, or filter the front page by keyword, to follow British news.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [The Guardian Article API](#the-guardian-article-api) | `/v2/theguardian/article` | 100 | Read one The Guardian story |
-| [The Guardian Search API](#the-guardian-search-api) | `/v2/theguardian/search` | 100 | List The Guardian stories from the front page, a section URL, or a keyword. |
+| [The Guardian Article API](#the-guardian-article-api) | `/v2/theguardian/article` | 100 | Get the headline, authors, dates, image and paragraphs of a Guardian story from its URL, for media monitoring, archives or text analysis. |
+| [The Guardian Search API](#the-guardian-search-api) | `/v2/theguardian/search` | 100 | List Guardian story titles and links from the front page or a section URL, or filter the front page by keyword, to follow British news. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=theguardian-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## The Guardian Article API
 
-Read one The Guardian story: headline, byline, timestamps, and paragraphs.
+Get the headline, authors, dates, image and paragraphs of a Guardian story from its URL, for media monitoring, archives or text analysis.
 
 `GET | POST https://api.piloterr.com/v2/theguardian/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one The Guardian story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | The Guardian article URL from search. |
+| `query` | string | ✅ | Full URL of a story on theguardian.com, such as a url returned by The Guardian Search. A path starting with a slash is also accepted. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/theguardian/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia",
+        "query": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
     },
     timeout=120,
 )
@@ -87,11 +87,12 @@ type TheGuardianArticle = {
   authors?: string[];
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia",
+  "query": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/theguardian/article?${params}`, {
@@ -112,7 +113,7 @@ POST https://api.piloterr.com/v2/theguardian/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia"}
+{"query": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy"}
 ```
 </details>
 
@@ -122,17 +123,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia",
-  "title": "Russian drones target people gathering round Christmas tree in Zaporizhzhia",
+  "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+  "title": "If AI is so good, why is no one using it?",
   "authors": [
     "example"
   ],
-  "image_url": "https://i.guim.co.uk/img/media/3e826a1e2d28f01c599e344ee96bbfca1c9970d6/0_0_5624_4500/master/5624.jpg?width=1200&height=630&quality=85&au…",
+  "image_url": "https://i.guim.co.uk/img/media/d28c74501d24d7ffd145b235c9b782435d12c168/7_56_3951_3162/master/3951.jpg?width=1200&height=630&quality=85&a…",
   "paragraphs": [
-    "‘Vile, brutal and completely cynical’ attack injures five, including two children, as they pose for photo",
-    "Russian drones have targeted people taking photographs of the Christmas tree in the Ukrainian city of Zaporizhzhia’s main square, injurin…"
+    "Lack of trust in a technology devised by tech bros that exhibit contempt for their fellow humans remains a major issue for ordinary people",
+    "Artificial intelligence’s capabilities are mind-boggling and improving at breakneck speed. Generative AI has been found to boost workers’…"
   ],
-  "published_at": "2026-12-05T15:56:01.000Z"
+  "updated_at": "2026-12-27T15:57:39.000Z",
+  "published_at": "2026-12-26T13:00:23.000Z"
 }
 ```
 
@@ -140,16 +142,17 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Names in the byline of the story. |
+| `image_url` | string | URL of the lead image. |
+| `paragraphs` | string[] | Text in reading order, one string per paragraph, often starting with the standfirst. |
+| `updated_at` | string | Date and time of the last update, ISO 8601, when available. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## The Guardian Search API
 
-List The Guardian stories from the front page, a section URL, or a keyword.
+List Guardian story titles and links from the front page or a section URL, or filter the front page by keyword, to follow British news.
 
 `GET | POST https://api.piloterr.com/v2/theguardian/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -157,8 +160,8 @@ List The Guardian stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a The Guardian URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A theguardian.com page URL, or a keyword that filters the front page titles. Leave empty for the front page. |
+| `page` | number | — | Page number, starting at 1. Each page holds 20 cards. |
 
 ### Python example
 
@@ -171,7 +174,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/theguardian/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.theguardian.com",
+        "query": "https://www.theguardian.com/technology",
     },
     timeout=120,
 )
@@ -188,7 +191,6 @@ type TheGuardianSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -200,7 +202,7 @@ type TheGuardianSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.theguardian.com",
+  "query": "https://www.theguardian.com/technology",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/theguardian/search?${params}`, {
@@ -221,7 +223,7 @@ POST https://api.piloterr.com/v2/theguardian/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.theguardian.com"}
+{"query": "https://www.theguardian.com/technology"}
 ```
 </details>
 
@@ -233,9 +235,12 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia",
-      "title": "Ukraine Russian drones target people gathering round Christmas tree in Zaporizhzhia",
-      "image_url": "https://i.guim.co.uk/img/media/3e826a1e2d28f01c599e344ee96bbfca1c9970d6/0_0_5624_4500/master/5624.jpg?width=1200&height=630&quality=85&au…"
+      "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+      "title": "If AI is so good, why is no one using it?"
+    },
+    {
+      "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+      "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling"
     }
   ],
   "pagination": {
@@ -243,7 +248,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 20,
     "total_pages": 2,
-    "total_results": 32
+    "total_results": 23
   }
 }
 ```
@@ -252,11 +257,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Story cards, each with title, url and, when the card has one, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (cards returned), total_results, total_pages and next, which is null here. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -290,7 +294,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — The Guardian plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — The Guardian plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=theguardian-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -306,11 +310,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/theguardian/article` **100**, `/v2/theguardian/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/theguardian/article` **100**, `/v2/theguardian/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=theguardian-scraper) for plans.
 
 ### What data does the The Guardian API return?
 
-Each endpoint returns structured JSON: **The Guardian Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `published_at`; **The Guardian Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **The Guardian Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `updated_at`; **The Guardian Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate The Guardian results?
 
@@ -349,20 +353,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=theguardian-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=theguardian-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=theguardian-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=theguardian-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>The Guardian is a trademark of its respective owner. This repository is not affiliated with or endorsed by The Guardian. Examples are released under the MIT license.</sub>

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia",
+  "query": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/theguardian/article?${params}`, {
